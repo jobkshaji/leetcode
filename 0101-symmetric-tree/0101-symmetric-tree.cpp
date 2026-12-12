@@ -11,16 +11,16 @@
  */
 class Solution {
 public:
-    bool fun(TreeNode*p,TreeNode*q){
+    bool issame(TreeNode* p, TreeNode*q){
         if(p==nullptr && q==nullptr) return true;
         if(p==nullptr || q==nullptr) return false;
         if(p->val!=q->val) return false;
-        bool r1=fun(p->right,q->left);
-        bool r2=fun(p->left,q->right);
-        if(r1==true && r2==true) return true;
+        bool r1=issame(p->left,q->right);
+        bool r2=issame(p->right,q->left);
+        if(r1==true and r2==true) return true;
         return false;
     }
     bool isSymmetric(TreeNode* root) {
-        return fun(root->left,root->right);
+        return issame(root->left,root->right);
     }
 };
