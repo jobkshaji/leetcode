@@ -12,13 +12,11 @@
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
-        if(root == nullptr){
-            return {};
-        }
-        bool l2r=1;
+        if(root==nullptr) return {};
         vector<vector<int>>res;
         queue<TreeNode*>q;
         q.push(root);
+        bool l2r=1;
         while(!q.empty()){
             int s=q.size();
             int first=0;
@@ -35,10 +33,10 @@ public:
                     last--;
                 }
                 if(t->left!=nullptr) q.push(t->left);
-                if(t->right!=nullptr) q.push(t->right);
+                if(t->right!=nullptr)q.push(t->right);
             }
-            res.push_back(tmp);
             l2r=1-l2r;
+            res.push_back(tmp);
         }
         return res;
     }
