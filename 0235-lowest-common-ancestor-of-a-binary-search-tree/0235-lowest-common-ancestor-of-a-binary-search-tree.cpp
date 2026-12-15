@@ -11,22 +11,21 @@
 class Solution {
 public:
     TreeNode*ans=nullptr;
-    void fun(TreeNode* root, TreeNode *p,TreeNode *q){
+    void lca(TreeNode*root,TreeNode*p,TreeNode*q){
         if(root==nullptr) return;
-        if(root==p || root==q) {
-            ans=root;
-            return;
-        }
-        if(root->val <p->val) return fun(root->right,p,q);
-        else if(root->val > q->val) return fun(root->left,p,q);
+        if(root->val<p->val) return lca(root->right,p,q);
+        else if(root->val>q->val) return lca(root->left,p,q);
         else{
             ans=root;
             return;
         }
     }
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if(p->val < q->val) fun(root,p,q);
-        else fun(root,q,p);
+        if(p->val<q->val){
+            lca(root,p,q);
+        }else{
+            lca(root,q,p);
+        }
         return ans;
     }
 };
