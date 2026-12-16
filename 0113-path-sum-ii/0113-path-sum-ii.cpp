@@ -12,23 +12,21 @@
 class Solution {
 public:
     vector<vector<int>>res;
-    void fun(TreeNode*root,int sum,int targetSum,vector<int>diary){
+    void fun(TreeNode*root,int sum,int target,vector<int>&diary){
         if(root==nullptr) return;
         sum+=root->val;
         diary.push_back(root->val);
-        if(root->left ==nullptr && root->right==nullptr){
-            if(sum==targetSum){
+        if(root->left==nullptr && root->right==nullptr){
+            if(sum==target){
                 res.push_back(diary);
-                diary.pop_back();
-                return;
-            }else{
-                diary.pop_back();
             }
+            diary.pop_back();
+            return;
         }
-        fun(root->left,sum,targetSum,diary);
-        fun(root->right,sum,targetSum,diary);
+        fun(root->left,sum,target,diary);
+        fun(root->right,sum,target,diary);
+        diary.pop_back();
         return;
-
     }
     vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
         vector<int>diary;
