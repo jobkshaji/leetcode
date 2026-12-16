@@ -11,16 +11,23 @@
  */
 class Solution {
 public:
-    bool fun(TreeNode *root,int sum,int targetSum){
-        if(root==nullptr) return false;
+    bool res=false;
+    void fun(TreeNode*root,int sum,int target){
+        if(root==nullptr) return;
         sum+=root->val;
         if(root->left==nullptr && root->right==nullptr){
-            if(sum==targetSum) return true;
+            if(sum==target){
+                res=true;
+            }
+            return;
         }
-        return fun(root->left,sum,targetSum) || fun(root->right,sum,targetSum);
+        fun(root->left,sum,target);
+        fun(root->right,sum,target);
+        return;
     }
     bool hasPathSum(TreeNode* root, int targetSum) {
         int sum=0;
-        return fun(root,sum,targetSum);
+        fun(root,sum,targetSum);
+        return res;
     }
 };
