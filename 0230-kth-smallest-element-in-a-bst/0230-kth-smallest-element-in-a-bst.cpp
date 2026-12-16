@@ -11,16 +11,21 @@
  */
 class Solution {
 public:
-    vector<int>tmp;
-    void fun(TreeNode * root){
+    int cnt=0;
+    int ans=0;
+    void fun(TreeNode*root,int k){
         if(root==nullptr) return;
-        fun(root->left);
-        tmp.push_back(root->val);
-        fun(root->right);
+        fun(root->left,k);
+        cnt++;
+        if(cnt==k){
+            ans=root->val;
+            return;
+        }
+        fun(root->right,k);
         return;
     }
     int kthSmallest(TreeNode* root, int k) {
-        fun(root);
-        return tmp[k-1];
+        fun(root,k);
+        return ans;
     }
 };
