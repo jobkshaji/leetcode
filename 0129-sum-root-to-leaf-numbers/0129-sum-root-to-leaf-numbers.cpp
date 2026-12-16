@@ -12,10 +12,10 @@
 class Solution {
 public:
     int res=0;
-    void fun(TreeNode* root, int sum){
+    void fun(TreeNode*root,int sum){
         if(root==nullptr) return;
         sum=sum*10+root->val;
-        if(root->left==nullptr && root ->right ==nullptr){
+        if(root->left==nullptr && root->right==nullptr){
             res+=sum;
             return;
         }
@@ -26,6 +26,6 @@ public:
     int sumNumbers(TreeNode* root) {
         int sum=0;
         fun(root,sum);
-        return  res;
+        return res;
     }
 };
