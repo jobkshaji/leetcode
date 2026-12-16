@@ -13,32 +13,34 @@ class Solution {
 public:
     stack<TreeNode*>asc;
     stack<TreeNode*>desc;
-    TreeNode*getsmall(){
-        if(asc.empty()) return nullptr;
-        TreeNode * small=asc.top();
+    TreeNode* getsmall(){
+        if(asc.empty()){
+            return nullptr;
+        }
+        TreeNode*small=asc.top();
         asc.pop();
-        TreeNode * rightc=small->right;
-        while(rightc){
-            asc.push(rightc);
-            rightc=rightc->left;
+        TreeNode*rightchild=small->right;
+        while(rightchild){
+            asc.push(rightchild);
+            rightchild=rightchild->left;
         }
         return small;
     }
-    TreeNode*getbig(){
-        if(desc.empty()) return nullptr;
-        TreeNode * big=desc.top();
+    TreeNode* getbig(){
+        if(desc.empty()){
+            return nullptr;
+        }
+        TreeNode*big=desc.top();
         desc.pop();
-        TreeNode * leftc=big->left;
-        while(leftc){
-            desc.push(leftc);
-            leftc=leftc->right;
+        TreeNode*leftchild=big->left;
+        while(leftchild){
+            desc.push(leftchild);
+            leftchild=leftchild->right;
         }
         return big;
     }
-
     bool findTarget(TreeNode* root, int k) {
-        if(root ==nullptr) return false;
-        TreeNode * t=root;
+        TreeNode* t=root;
         while(t){
             asc.push(t);
             t=t->left;
@@ -48,9 +50,9 @@ public:
             desc.push(t);
             t=t->right;
         }
-        TreeNode *i=getsmall();
-        TreeNode *j=getbig();
-        while(i && j && i!=j && i->val <=j->val){
+        TreeNode*i=getsmall();
+        TreeNode*j=getbig();
+        while(i&&j && i!=j && i->val<=j->val){
             int sum=i->val+j->val;
             if(sum==k) return true;
             else if(sum>k) j=getbig();
