@@ -11,16 +11,17 @@
  */
 class Solution {
 public:
-    int res=0;
-    int fun(TreeNode*root){
+    int ans=0;
+    int fun(TreeNode* root){
         if(root==nullptr) return 0;
         int l=fun(root->left);
         int r=fun(root->right);
-        res=max(res,l+r);
+        int sum=l+r;
+        ans=max(ans,sum);
         return 1+max(l,r);
     }
     int diameterOfBinaryTree(TreeNode* root) {
         fun(root);
-        return res;
+        return ans;
     }
 };
