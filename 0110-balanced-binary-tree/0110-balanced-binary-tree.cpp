@@ -12,13 +12,11 @@
 class Solution {
 public:
     bool ans=true;
-    int fun(TreeNode* root){
+    int fun(TreeNode*root){
         if(root==nullptr) return 0;
         int l=fun(root->left);
         int r=fun(root->right);
-        if(abs(l-r)>1){
-            ans=false;
-        } 
+        if(abs(l-r)>1) ans=false;
         return 1+max(l,r);
     }
     bool isBalanced(TreeNode* root) {
