@@ -12,19 +12,18 @@
 class Solution {
 public:
     bool ans=true;
-    TreeNode * prev=nullptr;
-    void fun(TreeNode * root){
+    TreeNode*prev=nullptr;
+    void fun(TreeNode*root){
         if(root==nullptr) return;
         fun(root->left);
         if(prev==nullptr){
             prev=root;
         }else{
-            if(root->val<=prev->val){
-                ans=false;
-            }
+            if(root->val<=prev->val) ans=false;
             prev=root;
         }
         fun(root->right);
+        return;
     }
     bool isValidBST(TreeNode* root) {
         fun(root);
