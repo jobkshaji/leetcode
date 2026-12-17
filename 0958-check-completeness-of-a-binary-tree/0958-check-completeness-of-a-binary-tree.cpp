@@ -12,16 +12,16 @@
 class Solution {
 public:
     bool isCompleteTree(TreeNode* root) {
-        bool found =false;
         if(root==nullptr) return true;
+        bool null=false;
         queue<TreeNode*>q;
         q.push(root);
         while(!q.empty()){
-            TreeNode * t=q.front();
+            TreeNode*t=q.front();
             q.pop();
-            if(t==nullptr) found=true;
+            if(t==nullptr) null=true;
             else{
-                if(found) return false;
+                if(null) return false;
                 else{
                     q.push(t->left);
                     q.push(t->right);
