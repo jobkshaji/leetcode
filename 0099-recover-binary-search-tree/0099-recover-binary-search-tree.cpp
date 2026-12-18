@@ -11,17 +11,18 @@
  */
 class Solution {
 public:
+    TreeNode*prev=nullptr;
+    TreeNode*g1f=nullptr;
+    TreeNode*g1s=nullptr;
+    TreeNode*g2f=nullptr;
+    TreeNode*g2s=nullptr;
     int g=0;
-    TreeNode * prev=nullptr;
-    TreeNode * g1f=nullptr;
-    TreeNode * g1s=nullptr;
-    TreeNode * g2f=nullptr;
-    TreeNode * g2s=nullptr;
-    void fun(TreeNode * root){
+    void fun(TreeNode*root){
         if(root==nullptr) return;
         fun(root->left);
-        if(prev==nullptr) prev=root;
-        else{
+        if(prev==nullptr){
+            prev=root;
+        }else{
             if(root->val<prev->val){
                 if(g==0){
                     g1f=prev;
@@ -33,9 +34,10 @@ public:
                     g++;
                 }
             }
-            prev=root;
         }
+        prev=root;
         fun(root->right);
+        return;
     }
     void recoverTree(TreeNode* root) {
         fun(root);
@@ -44,5 +46,6 @@ public:
         }else{
             swap(g1f->val,g2s->val);
         }
+        return;
     }
 };
