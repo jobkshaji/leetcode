@@ -11,22 +11,21 @@
  */
 class Solution {
 public:
-    TreeNode *fun(vector<int>& postorder, int & idx, unordered_map<int,int>&f,int l,int h){
+    unordered_map<int,int>f;
+    TreeNode *fun(vector<int>&postorder,int&idx,int l,int h){
         if(l>h) return nullptr;
-        TreeNode * node= new TreeNode(postorder[idx--]);
+        TreeNode* node =new TreeNode(postorder[idx]);
+        idx--;
         int id=f[node->val];
-        node->right=fun(postorder,idx,f,id+1,h);
-        node->left=fun(postorder,idx,f,l,id-1);
+        node->right=fun(postorder,idx,id+1,h);
+        node->left=fun(postorder,idx,l,id-1);
         return node;
     }
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
-        int idx=postorder.size()-1;
-        unordered_map<int,int>f;
         for(int i=0;i<inorder.size();i++){
             f[inorder[i]]=i;
         }
-        int l=0;
-        int h=inorder.size()-1;
-        return fun(postorder,idx,f,l,h);
+        int idx=postorder.size()-1;
+        return fun(postorder,idx,0,postorder.size()-1);
     }
 };
